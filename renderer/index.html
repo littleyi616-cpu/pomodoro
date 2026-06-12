@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <h1>🍅 番茄钟</h1>
+    </header>
+
+    <!-- Timer Section -->
+    <section id="timer-section">
+      <div id="progress-ring">
+        <svg viewBox="0 0 200 200">
+          <circle class="bg-ring" cx="100" cy="100" r="85" fill="none" stroke="#e0e0e0" stroke-width="8"/>
+          <circle id="progress-circle" cx="100" cy="100" r="85" fill="none" stroke="#e74c3c" stroke-width="8"
+                  stroke-linecap="round" stroke-dasharray="534.07" stroke-dashoffset="0"
+                  transform="rotate(-90 100 100)"/>
+        </svg>
+        <div id="timer-display">
+          <div id="time">25:00</div>
+          <div id="phase-label">准备开始</div>
+        </div>
+      </div>
+
+      <div id="controls">
+        <button id="btn-start" class="btn btn-primary">开始</button>
+        <button id="btn-pause" class="btn btn-secondary" disabled>暂停</button>
+        <button id="btn-reset" class="btn btn-outline">重置</button>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings-section">
+      <div class="settings-row">
+        <label>工作时长 (分钟)</label>
+        <input type="number" id="work-duration" min="1" max="120" value="25">
+      </div>
+      <div class="settings-row">
+        <label>休息时长 (分钟)</label>
+        <input type="number" id="break-duration" min="1" max="60" value="5">
+      </div>
+    </section>
+
+    <!-- Task List -->
+    <section id="tasks-section">
+      <div class="section-header">
+        <h2>📋 今日任务</h2>
+      </div>
+      <ul id="task-list"></ul>
+      <div id="add-task-row">
+        <input type="text" id="new-task-input" placeholder="添加新任务...">
+        <button id="btn-add-task" class="btn btn-small btn-primary">+</button>
+      </div>
+      <div id="active-task-info" class="hidden">
+        当前任务: <span id="active-task-name"></span>
+        <button id="btn-clear-task" class="btn btn-small btn-outline">取消</button>
+      </div>
+    </section>
+
+    <!-- Daily Stats -->
+    <section id="stats-section">
+      <div class="section-header">
+        <h2>📊 今日统计</h2>
+      </div>
+      <div id="stats-content">
+        <div class="stat-item">
+          <span class="stat-icon">🍅</span>
+          <span class="stat-value"><span id="stat-pomodoros">0</span> 个番茄</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">⏱</span>
+          <span class="stat-value"><span id="stat-focus-time">0m</span> 专注时间</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="timer.js"></script>
+  <script src="tasks.js"></script>
+  <script src="stats.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
